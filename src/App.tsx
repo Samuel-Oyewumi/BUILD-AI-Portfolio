@@ -4,6 +4,7 @@ import Work from './components/Work';
 import Services from './components/Services';
 import IntakeForm from './components/IntakeForm';
 import Footer from './components/Footer';
+import WhatsAppButton from './components/WhatsAppButton';
 
 export default function App() {
   return (
@@ -16,6 +17,7 @@ export default function App() {
         <IntakeForm />
       </main>
       <Footer />
+      <WhatsAppButton />
     </div>
   );
 }

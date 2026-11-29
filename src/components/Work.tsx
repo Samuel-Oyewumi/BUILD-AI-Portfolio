@@ -4,27 +4,54 @@ import { projects } from '../data';
 import { ExternalLink } from 'lucide-react';
 import TiltCard from './TiltCard';
 
-function ProjectCardImage({ src, alt, isPriority }: { src: string; alt: string; isPriority?: boolean }) {
+function ProjectCardImage({
+  src,
+  alt,
+  isPriority,
+  imageFit = 'cover',
+  imageBgClass,
+}: {
+  src: string;
+  alt: string;
+  isPriority?: boolean;
+  imageFit?: 'cover' | 'contain';
+  imageBgClass?: string;
+}) {
   const [isLoaded, setIsLoaded] = useState(false);
+  const [hasError, setHasError] = useState(false);
 
   return (
-    <div className="relative h-64 overflow-hidden bg-tech-bg/80">
-      <div 
-        className={`absolute inset-0 bg-gradient-to-r from-tech-card via-tech-highlight/5 to-tech-card transition-opacity duration-700 ${
-          isLoaded ? 'opacity-0 pointer-events-none' : 'opacity-100 animate-pulse'
-        }`} 
-      />
-      <img 
-        src={src} 
-        alt={alt} 
-        loading={isPriority ? "eager" : "lazy"}
-        decoding="async"
-        fetchPriority={isPriority ? "high" : "auto"}
-        onLoad={() => setIsLoaded(true)}
-        className={`w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-105 ${
-          isLoaded ? 'opacity-100 blur-0 scale-100' : 'opacity-0 blur-sm scale-95'
-        }`}
-      />
+    <div className={`relative h-64 overflow-hidden ${imageBgClass ?? 'bg-tech-bg/80'}`}>
+      {!hasError ? (
+        <>
+          <div 
+            className={`absolute inset-0 bg-gradient-to-r from-tech-card via-tech-highlight/5 to-tech-card transition-opacity duration-700 ${
+              isLoaded ? 'opacity-0 pointer-events-none' : 'opacity-100 animate-pulse'
+            }`} 
+          />
+          <img 
+            src={src} 
+            alt={alt} 
+            loading={isPriority ? "eager" : "lazy"}
+            decoding="async"
+            referrerPolicy="no-referrer"
+            fetchPriority={isPriority ? "high" : "auto"}
+            onLoad={() => setIsLoaded(true)}
+            onError={() => setHasError(true)}
+            className={`w-full h-full ${
+              imageFit === 'contain'
+                ? 'object-contain drop-shadow-[0_10px_25px_rgba(0,0,0,0.45)]'
+                : 'object-cover'
+            } transition-all duration-700 ease-out group-hover:scale-105 ${
+              isLoaded ? 'opacity-100 blur-0 scale-100' : 'opacity-0 blur-sm scale-95'
+            }`}
+          />
+        </>
+      ) : (
+        <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-tech-card via-tech-primary/15 to-tech-bg px-6 text-center">
+          <span className="font-display text-lg text-tech-text/80">{alt}</span>
+        </div>
+      )}
     </div>
   );
 }
@@ -46,7 +73,7 @@ export default function Work() {
           </h2>
         </motion.div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {projects.map((project, index) => (
             <motion.div
               key={project.id}
@@ -61,6 +88,8 @@ export default function Work() {
                     src={project.imageUrl} 
                     alt={project.title} 
                     isPriority={index === 0}
+                    imageFit={project.imageFit}
+                    imageBgClass={project.imageBgClass}
                   />
                   
                   <div className="p-8 flex flex-col flex-grow">

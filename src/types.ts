@@ -4,6 +4,8 @@ export interface Project {
   description: string;
   imageUrl: string;
   link: string;
+  imageFit?: 'cover' | 'contain';
+  imageBgClass?: string;
 }
 
 export interface Service {

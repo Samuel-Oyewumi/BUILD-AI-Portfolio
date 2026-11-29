@@ -24,6 +24,15 @@ export const projects: Project[] = [
     description: 'A modern, AI-enhanced short-let and apartment rental booking platform.',
     imageUrl: timstarsImage,
     link: 'https://timstars-apartments-eight.vercel.app/'
+  },
+  {
+    id: '4',
+    title: 'Juvince Chin-Chin',
+    description: 'A bold artisanal food brand storefront for NAFDAC-certified Nigerian chin-chin featuring direct WhatsApp ordering and pack selection.',
+    imageUrl: '/assets/aistudio/juvince_logo.png_f7edbf00.png',
+    link: 'https://juvince-brand.vercel.app/',
+    imageFit: 'contain',
+    imageBgClass: 'bg-gradient-to-br from-[#1A0B05] via-[#261108] to-[#120A18] p-6'
   }
 ];
 

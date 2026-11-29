@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from 'motion/react';
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, ChevronDown } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, MessageCircle } from 'lucide-react';
 
 export default function IntakeForm() {
   const [isOpen, setIsOpen] = useState(false);
@@ -81,9 +81,21 @@ export default function IntakeForm() {
             <h2 className="text-4xl md:text-6xl font-display font-medium text-tech-text mb-6 tracking-tight">
               Let's build something <span className="text-transparent bg-clip-text bg-gradient-to-r from-tech-primary to-tech-accent">beautiful</span>
             </h2>
-            <p className="text-tech-highlight text-lg md:text-xl max-w-2xl mx-auto font-light leading-relaxed">
+            <p className="text-tech-highlight text-lg md:text-xl max-w-2xl mx-auto font-light leading-relaxed mb-6">
               Ready to turn your business into an AI-powered system? Fill out the form below and let's get started.
             </p>
+
+            <div className="flex items-center justify-center">
+              <a
+                href="https://wa.me/2349010658344?text=Hello%20BUILD%20AI%2C%20I%20would%20like%20to%20discuss%20a%20project"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-tech-card border border-tech-primary/40 text-tech-text hover:bg-tech-primary/15 hover:border-tech-accent/70 transition-all duration-200 text-sm font-semibold tracking-wide shadow-sm hover:shadow-[0_0_20px_rgba(124,111,240,0.25)] group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tech-accent"
+              >
+                <MessageCircle className="w-4 h-4 text-tech-primary group-hover:text-tech-accent group-hover:scale-110 transition-all duration-200 shrink-0" />
+                <span>Prefer to chat? WhatsApp: +234 901 065 8344</span>
+              </a>
+            </div>
           </motion.div>
 
         <motion.div
