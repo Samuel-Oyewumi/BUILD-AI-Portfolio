@@ -7,22 +7,8 @@ export default function IntakeForm() {
 
   useEffect(() => {
     const handleOpenForm = () => {
-      setIsOpen(true);
-      
-      const scrollToForm = () => {
-        const el = document.getElementById('intake-form-area');
-        if (el) {
-          const navHeight = 80;
-          const targetPosition = el.getBoundingClientRect().top + window.scrollY - navHeight;
-          window.scrollTo({
-            top: targetPosition,
-            behavior: 'smooth',
-          });
-        }
-      };
-
-      setTimeout(scrollToForm, 50);
-      setTimeout(scrollToForm, 550);
+      // "Start a project" buttons lead to the quick questions; the full form stays below.
+      document.getElementById('inquiry')?.scrollIntoView({ behavior: 'smooth' });
     };
 
     window.addEventListener('open-intake-form', handleOpenForm);
