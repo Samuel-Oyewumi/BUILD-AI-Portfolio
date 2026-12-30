@@ -105,7 +105,7 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-tech-highlight/20 text-xs font-medium text-tech-highlight uppercase tracking-wider">
           <p>© {new Date().getFullYear()} BUILD AI. All rights reserved.</p>
           <div className="flex flex-wrap items-center justify-center gap-6 md:gap-8 mt-4 md:mt-0">
-            <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" className="hover:text-tech-primary transition-colors">Instagram</a>
+            <a href="https://www.instagram.com/buildwebai/" target="_blank" rel="noopener noreferrer" className="hover:text-tech-primary transition-colors">Instagram</a>
             <a href="https://wa.me/2349010658344?text=Hello%20BUILD%20AI%2C%20I%20would%20like%20to%20discuss%20a%20project" target="_blank" rel="noopener noreferrer" className="hover:text-tech-primary transition-colors">WhatsApp</a>
             <a href={`mailto:${GMAIL_ADDRESS}`} className="inline-flex items-center gap-1.5 hover:text-tech-primary transition-colors">
               <GmailIcon className="w-3.5 h-3.5" />
