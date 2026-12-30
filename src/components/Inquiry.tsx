@@ -4,7 +4,7 @@ import { MessageCircle } from 'lucide-react';
 const WHATSAPP = '2349010658344';
 
 const questions = [
-  { key: 'Type', label: 'What kind of business?', options: ['Hotel or apartments', 'Fashion or beauty', 'Food or drinks', 'School or training', 'Something else'] },
+  { key: 'Type', label: 'What kind of business?', options: ['Hotel or apartments', 'Fashion or beauty', 'Food or drinks', 'School or training', 'Other'] },
   { key: 'I need', label: 'What do you need?', options: ['New website', 'Better version of my site', 'Online store', 'AI assistant or automation'] },
   { key: 'Budget', label: 'What budget are you working with?', options: ['₦100k to ₦300k', '₦300k to ₦750k', '₦750k and above', 'Not sure yet'] },
 ];
@@ -17,10 +17,14 @@ export default function Inquiry() {
   const [business, setBusiness] = useState('');
   const [answers, setAnswers] = useState<Record<string, string>>({});
 
+  const [other, setOther] = useState('');
+
+  const answer = (key: string) => (answers[key] === 'Other' && other.trim() ? other.trim() : answers[key]);
+
   const message = [
     `Hello BUILD AI${name.trim() ? `, my name is ${name.trim()}` : ''}. I would like to discuss a project.`,
     business.trim() && `Business: ${business.trim()}`,
-    ...questions.map((q) => answers[q.key] && `${q.key}: ${answers[q.key]}`),
+    ...questions.map((q) => answer(q.key) && `${q.key}: ${answer(q.key)}`),
   ]
     .filter(Boolean)
     .join('\n');
@@ -69,6 +73,17 @@ export default function Inquiry() {
                     </label>
                   ))}
                 </div>
+                {answers[q.key] === 'Other' && (
+                  <input
+                    id="inquiry-other"
+                    autoFocus
+                    aria-label="Type your kind of business"
+                    placeholder="Type your kind of business"
+                    value={other}
+                    onChange={(e) => setOther(e.target.value)}
+                    className={`${inputClass} mt-4`}
+                  />
+                )}
               </fieldset>
             ))}
           </form>
