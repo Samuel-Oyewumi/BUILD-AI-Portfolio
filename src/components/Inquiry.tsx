@@ -12,12 +12,20 @@ const questions = [
 const inputClass =
   'mt-2 block w-full h-14 px-4 rounded-2xl bg-tech-bg border border-tech-highlight/30 text-base font-normal text-tech-text focus:outline-none focus:border-tech-primary focus:ring-2 focus:ring-tech-primary/40';
 
+const smallButton =
+  'shrink-0 h-14 px-6 rounded-2xl font-bold text-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tech-accent';
+
 export default function Inquiry() {
   const [name, setName] = useState('');
   const [business, setBusiness] = useState('');
   const [answers, setAnswers] = useState<Record<string, string>>({});
 
   const [other, setOther] = useState('');
+  const [otherSaved, setOtherSaved] = useState(false);
+
+  const saveOther = () => {
+    if (other.trim()) setOtherSaved(true);
+  };
 
   const answer = (key: string) => (answers[key] === 'Other' && other.trim() ? other.trim() : answers[key]);
 
@@ -73,17 +81,39 @@ export default function Inquiry() {
                     </label>
                   ))}
                 </div>
-                {answers[q.key] === 'Other' && (
-                  <input
-                    id="inquiry-other"
-                    autoFocus
-                    aria-label="Type your kind of business"
-                    placeholder="Type your kind of business"
-                    value={other}
-                    onChange={(e) => setOther(e.target.value)}
-                    className={`${inputClass} mt-4`}
-                  />
-                )}
+                {answers[q.key] === 'Other' &&
+                  (otherSaved ? (
+                    <div className="mt-4 flex items-center gap-3">
+                      <p className="flex-1 min-w-0 min-h-14 flex items-center px-4 py-3 rounded-2xl bg-tech-primary/15 border border-tech-primary text-tech-text [overflow-wrap:anywhere]">
+                        {other.trim()}
+                      </p>
+                      <button type="button" autoFocus onClick={() => setOtherSaved(false)} className={`${smallButton} border border-tech-highlight/40 text-tech-text hover:border-tech-primary`}>
+                        Edit
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="mt-4 flex items-center gap-3">
+                      <input
+                        id="inquiry-other"
+                        autoFocus
+                        enterKeyHint="done"
+                        aria-label="Type your kind of business"
+                        placeholder="Your kind of business"
+                        value={other}
+                        onChange={(e) => setOther(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            e.preventDefault();
+                            saveOther();
+                          }
+                        }}
+                        className={`${inputClass} !mt-0 flex-1 min-w-0`}
+                      />
+                      <button type="button" disabled={!other.trim()} onClick={saveOther} className={`${smallButton} bg-tech-primary text-white hover:brightness-110 disabled:opacity-50`}>
+                        Enter
+                      </button>
+                    </div>
+                  ))}
               </fieldset>
             ))}
           </form>
